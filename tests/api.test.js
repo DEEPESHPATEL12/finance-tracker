@@ -74,6 +74,16 @@ test('login rejects a wrong password and never returns the hash', async () => {
   assert.equal((await visitor('GET', '/auth/me')).status, 401);
 });
 
+test('repeated wrong passwords lock that account only', async () => {
+  const guesser = client();
+  const guess = (email) => guesser('POST', '/auth/login', { email, password: 'wrong-guess' });
+  const statuses = [];
+  for (let i = 0; i < 21; i++) statuses.push((await guess('nobody@example.com')).status);
+  assert.equal(statuses[19], 401);
+  assert.equal(statuses[20], 429);
+  assert.equal((await guess('someone-else@example.com')).status, 401);
+});
+
 test('an email can only register once', async () => {
   const res = await client()('POST', '/auth/register', { name: 'A', email: 'alice@example.com', password: 'another-pass' });
   assert.equal(res.status, 409);

@@ -125,6 +125,13 @@ All paths start with `/api`. Everything except register, login and logout needs 
 - **Logins** use a signed token in an `httpOnly`, `SameSite=Strict` cookie, bcrypt password hashes and a limit on repeated attempts.
 - **All queries are parameterised**, and input is validated before it reaches the database.
 
-## Putting it online
+## Put it online for free
 
-Set `NODE_ENV=production` so the login cookie is only sent over HTTPS, set `DATABASE_URL` and `JWT_SECRET` on the host, then run `npm run build` and `npm start`. Behind a proxy, also set Express's `trust proxy` so the login limit sees each visitor's own address.
+The app runs on [Render](https://render.com) and its database on [Neon](https://neon.com). `render.yaml` holds the settings.
+
+1. In Neon, create a project in the Singapore region and copy its connection string.
+2. Open <https://render.com/deploy?repo=https://github.com/DEEPESHPATEL12/finance-tracker>, paste the connection string as `DATABASE_URL`, and deploy.
+
+Render makes its own `JWT_SECRET`, the tables are created on the first start, and each push to `main` deploys again. On the free plan the app sleeps after 15 minutes without visitors, so the next visit takes about a minute to load.
+
+On any other host, set `NODE_ENV=production`, `DATABASE_URL` and `JWT_SECRET`, then use the two commands from `render.yaml`.

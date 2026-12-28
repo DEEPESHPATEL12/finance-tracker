@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import helmet from 'helmet';
+import { config } from './config.js';
 import { requireAuth } from './middleware/auth.js';
 import { errorHandler, notFound } from './middleware/errors.js';
 import { authRoutes } from './routes/auth.js';
@@ -16,6 +17,9 @@ import { walletRoutes } from './routes/wallets.js';
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 
 export const app = express();
+
+// A host such as Render puts one proxy in front of the app. Trusting it gives the visitor's own address.
+if (config.isProduction) app.set('trust proxy', 1);
 
 app.use(helmet({
   contentSecurityPolicy: {

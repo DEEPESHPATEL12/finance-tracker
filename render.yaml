@@ -1,0 +1,21 @@
+# Render reads this file to create the web service.
+# The database lives on Neon, so only its address is asked for.
+services:
+  - type: web
+    name: finance-tracker
+    runtime: node
+    plan: free
+    region: singapore
+    # Vite is a development dependency, and it is needed to build the page.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:setup && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Render asks for this when you deploy
+      - key: JWT_SECRET
+        generateValue: true

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { inTransaction, query, setClause } from '../db/pool.js';
 import { createDefaults } from '../db/defaults.js';
 import { HttpError } from '../lib/errors.js';
@@ -20,13 +20,23 @@ const password = (value) => {
   return value;
 };
 
-const slowDown = rateLimit({
+const limiter = (options) => rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many attempts. Try again in 15 minutes.' },
+  ...options,
 });
+
+// Tight limit per account, to stop password guessing, and a wider one per address.
+// Together they keep people who share an address from locking each other out.
+const slowDown = [
+  limiter({ limit: 100 }),
+  limiter({
+    limit: 20,
+    keyGenerator: (req) => `${ipKeyGenerator(req.ip)} ${String(req.body?.email ?? '').trim().toLowerCase()}`,
+  }),
+];
 
 authRoutes.post('/register', slowDown, async (req, res) => {
   const input = check(req.body, { name: text({ max: 80 }), email, password });
