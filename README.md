@@ -2,6 +2,8 @@
 
 A full-stack app for tracking income, spending, wallets and savings goals in several currencies.
 
+**Live app:** <https://finance-tracker-6o7a.onrender.com> (free hosting, so the first visit can take about a minute to load)
+
 **Stack:** React, Node.js, Express, PostgreSQL, Chart.js
 
 ![Home page with total balance, wallet cards and recent activity](docs/screenshots/home.png)
