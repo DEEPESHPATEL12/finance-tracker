@@ -4,6 +4,34 @@ A full-stack app for tracking income, spending, wallets and savings goals in sev
 
 **Stack:** React, Node.js, Express, PostgreSQL, Chart.js
 
+![Home page with total balance, wallet cards and recent activity](docs/screenshots/home.png)
+
+## Screenshots
+
+### Analytics
+
+Drag the two white handles to measure the change between any two days.
+
+![Analytics page with the balance chart and period totals](docs/screenshots/analytics.png)
+
+### Wallets
+
+![Wallets page with accounts in rupees, dollars and euros](docs/screenshots/wallets.png)
+
+### Activity
+
+![Activity page with search, filters and a list of transactions](docs/screenshots/activity.png)
+
+### On a phone
+
+<p>
+  <img src="docs/screenshots/phone-home.png" alt="Home page on a phone" width="31%">
+  <img src="docs/screenshots/phone-analytics.png" alt="Analytics page on a phone" width="31%">
+  <img src="docs/screenshots/phone-wallets.png" alt="Wallets page on a phone" width="31%">
+</p>
+
+The screenshots show the demo account with sample data.
+
 ## What it does
 
 - Records income and expenses by category and wallet, with search, filters and CSV download
